@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Previous Festival Plans — VIBRANCE 2026{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <div>
+      <p class="page-kicker">Audit Log · Persistent SQLite Snapshots</p>
+      <h1 class="page-title">Previous Festival Plans</h1>
+      <p class="page-subtitle">
+        Every schedule calculation—whether VALID or IMPOSSIBLE—is preserved in chronological order for comparison and review.
+      </p>
+    </div>
+    <div class="page-actions">
+      <a href="/schedule" class="btn btn-primary">Generate New Schedule</a>
+    </div>
+  </div>
+
+  <div class="history-grid" id="history-grid">
+    <div class="surface-card">Loading schedule history...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

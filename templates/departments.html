@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Departments & Activities — VIBRANCE 2026{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <div>
+      <p class="page-kicker">Organizing Structure · Department Grouping</p>
+      <h1 class="page-title">Departments &amp; Activities</h1>
+      <p class="page-subtitle">
+        Every festival activity belongs to one organizing department. During scheduling, all activities of a department stay together in one uninterrupted block.
+      </p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" id="add-department-btn">+ Add Department</button>
+      <button type="button" class="btn btn-primary" id="add-activity-btn">+ Add Activity</button>
+    </div>
+  </div>
+
+  <div class="toolbar-row">
+    <div style="flex:1; max-width:340px;">
+      <input type="search" id="dept-search-input" class="form-control" placeholder="Filter departments or activities..." aria-label="Filter departments or activities" />
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button type="button" class="btn btn-ghost btn-sm" id="expand-all-btn">Expand All</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="collapse-all-btn">Collapse All</button>
+    </div>
+  </div>
+
+  <div class="dept-accordion-list" id="departments-container">
+    <div class="surface-card">Loading departments and activities...</div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/departments.js') }}"></script>
+{% endblock %}

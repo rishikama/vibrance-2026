@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}THE GRAND FESTIVAL PLAN — VIBRANCE 2026{% endblock %}
+
+{% block content %}
+<div class="container" id="schedule-top">
+  <!-- Festive Gradient Schedule Banner -->
+  <section class="schedule-hero-bar">
+    <svg class="hero-bunting-svg" viewBox="0 0 1200 44" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 4 Q600 22 1200 4" stroke="rgba(255,255,255,0.38)" stroke-width="1.5" />
+      <polygon points="40,5 62,28 84,7" fill="#f97316" fill-opacity="0.85"/>
+      <polygon points="168,9 190,32 212,10" fill="#fbbf24" fill-opacity="0.85"/>
+      <polygon points="296,12 318,34 340,13" fill="#14b8a6" fill-opacity="0.85"/>
+      <polygon points="424,13 446,35 468,14" fill="#fb7185" fill-opacity="0.85"/>
+      <polygon points="552,14 574,36 596,14" fill="#fbbf24" fill-opacity="0.85"/>
+      <polygon points="680,14 702,36 724,13" fill="#14b8a6" fill-opacity="0.85"/>
+      <polygon points="808,13 830,35 852,12" fill="#f97316" fill-opacity="0.85"/>
+      <polygon points="936,10 958,32 980,9" fill="#fb7185" fill-opacity="0.85"/>
+      <polygon points="1064,7 1086,28 1108,5" fill="#fbbf24" fill-opacity="0.85"/>
+    </svg>
+
+    <div style="position:relative; z-index:2;">
+      <p class="page-kicker">Graph Scheduling Engine &middot; Topological Sort &amp; Block Grouping</p>
+      <h1 class="page-title">THE GRAND FESTIVAL PLAN</h1>
+      <p class="page-subtitle">
+        Every department in its place. Every activity in the right sequence.
+      </p>
+    </div>
+
+    <div style="position:relative; z-index:2; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+      <button type="button" class="btn btn-hero-glass" id="schedule-load-sample-btn">Load Sample Festival</button>
+      <button type="button" class="btn btn-hero-glass" id="schedule-load-impossible-btn">Load Impossible Example</button>
+      <button type="button" class="btn btn-orange btn-lg" id="generate-schedule-btn">
+        GENERATE FESTIVAL SCHEDULE
+      </button>
+    </div>
+  </section>
+
+  <!-- Staged Loading State -->
+  <div class="schedule-loading-box" id="schedule-loading" hidden>
+    <div class="spinner-ring" aria-hidden="true"></div>
+    <div class="loading-stage-msg" id="loading-stage-msg">Gathering department activities...</div>
+  </div>
+
+  <!-- Initial Prompt State (before generating) -->
+  <section class="surface-card" id="schedule-initial-prompt">
+    <h2 style="font-size:1.3rem; margin-bottom:8px;">Ready to Compute the Festival Sequence</h2>
+    <p style="color:var(--text-secondary); max-width:68ch; margin-bottom:16px;">
+      Click <strong>GENERATE FESTIVAL SCHEDULE</strong> above to execute the grouped topological sorting engine on your current SQLite data, or click <strong>Load Impossible Example</strong> to see a group-level department cycle trigger an <strong>IMPOSSIBLE</strong> result.
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:0.88rem; color:var(--text-muted);">
+      <span>Constraint 1: Prerequisite ordering preserved</span>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <span>Constraint 2: Each department forms one uninterrupted block</span>
+      <span class="sep" aria-hidden="true">&middot;</span>
+      <span>Results automatically saved to Schedule History</span>
+    </div>
+  </section>
+
+  <!-- Dynamic Schedule Result Container -->
+  <div id="schedule-result-root" hidden></div>
+
+  <!-- Back to Top -->
+  <div class="back-to-top-wrap" id="back-to-top-wrap" hidden>
+    <a href="#schedule-top" class="btn btn-secondary">Back to Top</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/schedule.js') }}"></script>
+{% endblock %}

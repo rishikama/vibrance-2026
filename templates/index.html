@@ -1,0 +1,488 @@
+{% extends "base.html" %}
+{% block title %}VIBRANCE 2026 — Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+  <!-- Festive Gradient Hero Banner (Matching Reference Design) -->
+  <section class="festival-hero-banner">
+    <!-- Bunting Flags Garland -->
+    <svg class="hero-bunting-svg" viewBox="0 0 1200 44" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 4 Q600 22 1200 4" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+      <polygon points="40,5 62,28 84,7" fill="#f97316" fill-opacity="0.9"/>
+      <polygon points="104,7 126,30 148,9" fill="#fbbf24" fill-opacity="0.9"/>
+      <polygon points="168,9 190,32 212,10" fill="#fb7185" fill-opacity="0.9"/>
+      <polygon points="232,10 254,33 276,12" fill="#14b8a6" fill-opacity="0.9"/>
+      <polygon points="296,12 318,34 340,13" fill="#4c1d95" fill-opacity="0.9"/>
+      <polygon points="360,13 382,35 404,13" fill="#f97316" fill-opacity="0.9"/>
+      <polygon points="424,13 446,35 468,14" fill="#fbbf24" fill-opacity="0.9"/>
+      <polygon points="488,14 510,36 532,14" fill="#fb7185" fill-opacity="0.9"/>
+      <polygon points="552,14 574,36 596,14" fill="#14b8a6" fill-opacity="0.9"/>
+      <polygon points="616,14 638,36 660,14" fill="#4c1d95" fill-opacity="0.9"/>
+      <polygon points="680,14 702,36 724,13" fill="#f97316" fill-opacity="0.9"/>
+      <polygon points="744,13 766,35 788,13" fill="#fbbf24" fill-opacity="0.9"/>
+      <polygon points="808,13 830,35 852,12" fill="#fb7185" fill-opacity="0.9"/>
+      <polygon points="872,12 894,34 916,10" fill="#14b8a6" fill-opacity="0.9"/>
+      <polygon points="936,10 958,32 980,9" fill="#4c1d95" fill-opacity="0.9"/>
+      <polygon points="1000,9 1022,30 1044,7" fill="#f97316" fill-opacity="0.9"/>
+      <polygon points="1064,7 1086,28 1108,5" fill="#fbbf24" fill-opacity="0.9"/>
+      <polygon points="1128,5 1150,26 1172,4" fill="#14b8a6" fill-opacity="0.9"/>
+    </svg>
+
+    <!-- Glowing Paper Lanterns -->
+    <svg class="hero-lanterns-svg" viewBox="0 0 240 140" fill="none" aria-hidden="true">
+      <g class="lantern-sway lantern-delay-1" transform="translate(24, 6)">
+        <line x1="22" y1="0" x2="22" y2="34" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" />
+        <rect x="13" y="34" width="18" height="4" rx="2" fill="#d97706" />
+        <ellipse cx="22" cy="58" rx="19" ry="22" fill="#fbbf24" />
+        <ellipse cx="22" cy="58" rx="12" ry="21" fill="#fde68a" fill-opacity="0.45" />
+        <rect x="14" y="79" width="16" height="4" rx="2" fill="#d97706" />
+      </g>
+      <g class="lantern-sway lantern-delay-2" transform="translate(106, 2)">
+        <line x1="20" y1="0" x2="20" y2="24" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" />
+        <rect x="12" y="24" width="16" height="4" rx="2" fill="#ea580c" />
+        <ellipse cx="20" cy="46" rx="17" ry="20" fill="#fb923c" />
+        <ellipse cx="20" cy="46" rx="10" ry="19" fill="#fef08a" fill-opacity="0.4" />
+        <rect x="13" y="65" width="14" height="4" rx="2" fill="#ea580c" />
+      </g>
+      <g class="lantern-sway lantern-delay-3" transform="translate(178, 8)">
+        <line x1="18" y1="0" x2="18" y2="30" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" />
+        <rect x="11" y="30" width="14" height="3.5" rx="1.75" fill="#e11d48" />
+        <ellipse cx="18" cy="50" rx="15" ry="18" fill="#fdba74" />
+        <ellipse cx="18" cy="50" rx="9" ry="17" fill="#fffbeb" fill-opacity="0.45" />
+        <rect x="12" y="67" width="12" height="3.5" rx="1.75" fill="#e11d48" />
+      </g>
+    </svg>
+
+    <!-- Celebratory Balloons -->
+    <svg class="hero-balloons-svg" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+      <ellipse cx="38" cy="38" rx="18" ry="22" fill="#fda4af" fill-opacity="0.65" />
+      <line x1="38" y1="60" x2="38" y2="96" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+      <ellipse cx="78" cy="56" rx="16" ry="20" fill="#2dd4bf" fill-opacity="0.62" />
+      <line x1="78" y1="76" x2="78" y2="106" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+    </svg>
+
+    <!-- Bottom Festive String Lights -->
+    <svg class="hero-bottom-lights" viewBox="0 0 1100 12" preserveAspectRatio="none" aria-hidden="true">
+      <circle cx="30" cy="6" r="4" fill="#fb7185" fill-opacity="0.8"/>
+      <circle cx="110" cy="6" r="4" fill="#fbbf24" fill-opacity="0.8"/>
+      <circle cx="190" cy="6" r="4" fill="#14b8a6" fill-opacity="0.8"/>
+      <circle cx="270" cy="6" r="4" fill="#a78bfa" fill-opacity="0.8"/>
+      <circle cx="350" cy="6" r="4" fill="#fb923c" fill-opacity="0.8"/>
+      <circle cx="430" cy="6" r="4" fill="#fbbf24" fill-opacity="0.8"/>
+      <circle cx="510" cy="6" r="4" fill="#14b8a6" fill-opacity="0.8"/>
+      <circle cx="590" cy="6" r="4" fill="#fb7185" fill-opacity="0.8"/>
+      <circle cx="670" cy="6" r="4" fill="#fbbf24" fill-opacity="0.8"/>
+      <circle cx="750" cy="6" r="4" fill="#14b8a6" fill-opacity="0.8"/>
+      <circle cx="830" cy="6" r="4" fill="#a78bfa" fill-opacity="0.8"/>
+      <circle cx="910" cy="6" r="4" fill="#fb923c" fill-opacity="0.8"/>
+      <circle cx="990" cy="6" r="4" fill="#fbbf24" fill-opacity="0.8"/>
+      <circle cx="1070" cy="6" r="4" fill="#fb7185" fill-opacity="0.8"/>
+    </svg>
+
+    <div class="hero-inner-content">
+      <div class="hero-tagline-chip">
+        Every Task in Harmony. Every Department in Sync.
+      </div>
+      <h1 class="hero-banner-title">Let's Make This<br />Festival Unforgettable!</h1>
+      <p class="hero-banner-subtitle">
+        Organize VIBRANCE 2026 departments, connect prerequisite tasks, and compute a group-respecting festival schedule — or detect IMPOSSIBLE conflicts automatically.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-orange btn-lg" id="load-sample-btn">Load Sample Festival</button>
+        <button type="button" class="btn btn-hero-glass btn-lg" id="load-impossible-btn">Load Impossible Example</button>
+        <a href="/schedule" class="btn btn-hero-white btn-lg">Go to Schedule &rarr;</a>
+      </div>
+
+      <div class="hero-meta-bar">
+        <span>Festival Date: <strong id="festival-date-display">Dec 18, 2026</strong></span>
+        <span class="tabular-nums" id="hero-countdown-inline">Countdown: --d --h --m</span>
+        <button type="button" class="hero-date-btn" id="edit-date-btn">Configure Date</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Impossible Result Callout (Shown whenever current DB state is IMPOSSIBLE) -->
+  <section class="conflict-alert-banner" id="overview-impossible-banner" hidden role="alert">
+    <div>
+      <div class="status-impossible" style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">
+        IMPOSSIBLE &ndash; No valid festival schedule exists under the current dependency and department constraints.
+      </div>
+      <div id="overview-impossible-detail" style="color:var(--text-primary); font-size:0.94rem;">
+        Departments depend on each other in a cycle, so their tasks cannot stay in uninterrupted blocks.
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <a href="/schedule" class="btn btn-danger btn-sm">Inspect Conflict in Schedule</a>
+      <a href="/dependencies" class="btn btn-secondary btn-sm">Fix Dependencies</a>
+    </div>
+  </section>
+
+  <!-- KPI Row -->
+  <section class="kpi-grid" aria-label="Festival Statistics">
+    <div class="kpi-card">
+      <span class="kpi-label">Total Departments</span>
+      <span class="kpi-value" id="stat-departments">--</span>
+      <span class="kpi-foot">Organizing committees</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Total Tasks</span>
+      <span class="kpi-value" id="stat-activities">--</span>
+      <span class="kpi-foot">Scheduled preparation tasks</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Total Dependencies</span>
+      <span class="kpi-value" id="stat-dependencies">--</span>
+      <span class="kpi-foot">Prerequisite constraints</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Schedule Status</span>
+      <span class="kpi-value kpi-value-status" id="stat-status">--</span>
+      <span class="kpi-foot" id="stat-status-foot">Click Go to Schedule to compute</span>
+    </div>
+  </section>
+
+  <!-- Quick Task & Dependency Input Tool -->
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Task &amp; Dependency Input Tool</h2>
+        <p class="section-desc">Add a new festival task or connect a prerequisite dependency directly from the dashboard, then generate the grouped schedule.</p>
+      </div>
+      <a href="/dependencies" class="btn btn-secondary btn-sm">Open Full Dependency Graph</a>
+    </div>
+
+    <div class="quick-tool-grid">
+      <!-- Quick Add Task -->
+      <div class="surface-card">
+        <h3 style="font-size:1.08rem; margin-bottom:14px;">1. Add Festival Task</h3>
+        <form id="quick-task-form">
+          <div class="form-group">
+            <label class="form-label" for="qt-name">Task Name</label>
+            <input type="text" id="qt-name" class="form-control" required placeholder="e.g., Stage Rigging Inspection" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qt-dept">Department</label>
+            <select id="qt-dept" class="form-control" required></select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Task</button>
+        </form>
+      </div>
+
+      <!-- Quick Add Dependency -->
+      <div class="surface-card">
+        <h3 style="font-size:1.08rem; margin-bottom:14px;">2. Connect Task Dependency (A &rarr; B)</h3>
+        <form id="quick-dep-form">
+          <div class="form-group">
+            <label class="form-label" for="qd-prereq">Prerequisite Task (Must Finish First)</label>
+            <select id="qd-prereq" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qd-dep">Dependent Task (Runs After)</label>
+            <select id="qd-dep" class="form-control" required></select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Add Dependency</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PEOPLE BEHIND THE CELEBRATION -->
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">THE PEOPLE BEHIND THE CELEBRATION</h2>
+        <p class="section-desc">Seven specialized organizing teams coordinating every phase of VIBRANCE 2026.</p>
+      </div>
+      <a href="/departments" class="btn btn-secondary btn-sm">Manage Departments</a>
+    </div>
+    <div class="dept-cards-grid" id="overview-departments-grid">
+      <div class="surface-card">Loading departments...</div>
+    </div>
+  </section>
+
+  <!-- Festival Preparation Overview -->
+  <section class="section-block">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Festival Preparation Overview</h2>
+        <p class="section-desc">Distribution of assigned preparation tasks across participating departments.</p>
+      </div>
+    </div>
+    <div class="surface-card">
+      <div class="prep-bars" id="prep-overview-bars"></div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const { apiFetch, escapeHtml, getDepartmentIconSvg, openModal, showToast } = window.Vibrance;
+  let targetDateIso = '2026-12-18T17:00:00';
+  let countdownTimer = null;
+
+  const sampleBtn = document.getElementById('load-sample-btn');
+  const impossibleBtn = document.getElementById('load-impossible-btn');
+  const impossibleBanner = document.getElementById('overview-impossible-banner');
+  const impossibleDetail = document.getElementById('overview-impossible-detail');
+
+  function updateCountdown() {
+    const target = new Date(targetDateIso).getTime();
+    const now = Date.now();
+    const diff = Math.max(0, target - now);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+
+    document.getElementById('hero-countdown-inline').textContent =
+      `Countdown: ${String(days).padStart(2, '0')}d ${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m`;
+
+    const dateObj = new Date(targetDateIso);
+    if (!isNaN(dateObj.getTime())) {
+      document.getElementById('festival-date-display').textContent = dateObj.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+      });
+    }
+  }
+
+  function startCountdown(isoStr) {
+    targetDateIso = isoStr;
+    updateCountdown();
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(updateCountdown, 30000);
+  }
+
+  async function populateQuickTools(depts) {
+    const qtDept = document.getElementById('qt-dept');
+    qtDept.innerHTML = depts.map((d) =>
+      `<option value="${d.department_id}">${escapeHtml(d.department_name)}</option>`
+    ).join('');
+
+    const actRes = await apiFetch('/api/activities');
+    const acts = actRes.activities || [];
+    const grouped = new Map();
+    depts.forEach((d) => grouped.set(d.department_id, { dept: d, acts: [] }));
+    acts.forEach((a) => {
+      if (grouped.has(a.department_id)) grouped.get(a.department_id).acts.push(a);
+    });
+
+    let opts = `<option value="">Select task...</option>`;
+    grouped.forEach(({ dept, acts: dActs }) => {
+      if (!dActs.length) return;
+      opts += `<optgroup label="${escapeHtml(dept.department_name)}">`;
+      dActs.forEach((a) => {
+        opts += `<option value="${a.activity_id}">${escapeHtml(a.activity_name)} (${escapeHtml(dept.department_name)})</option>`;
+      });
+      opts += `</optgroup>`;
+    });
+
+    document.getElementById('qd-prereq').innerHTML = opts;
+    document.getElementById('qd-dep').innerHTML = opts;
+  }
+
+  async function loadDashboard() {
+    try {
+      const data = await apiFetch('/api/dashboard');
+      const stats = data.stats;
+      const depts = data.departments || [];
+
+      document.getElementById('stat-departments').textContent = stats.total_departments;
+      document.getElementById('stat-activities').textContent = stats.total_activities;
+      document.getElementById('stat-dependencies').textContent = stats.total_dependencies;
+
+      const statusEl = document.getElementById('stat-status');
+      const statusFoot = document.getElementById('stat-status-foot');
+      statusEl.className = 'kpi-value kpi-value-status';
+      if (stats.schedule_status === 'VALID') {
+        statusEl.classList.add('status-valid');
+        statusEl.textContent = 'VALID SCHEDULE';
+        statusFoot.textContent = stats.last_generated_at ? `Last run: ${stats.last_generated_at} UTC` : 'Ready';
+        impossibleBanner.hidden = true;
+      } else if (stats.schedule_status === 'IMPOSSIBLE') {
+        statusEl.classList.add('status-impossible');
+        statusEl.textContent = 'IMPOSSIBLE';
+        statusFoot.textContent = 'Department cycle or task conflict';
+        impossibleBanner.hidden = false;
+      } else {
+        statusEl.classList.add('status-pending');
+        statusEl.textContent = 'Not Generated';
+        statusFoot.textContent = 'Click Go to Schedule to compute';
+        impossibleBanner.hidden = true;
+      }
+
+      if (data.festival_date) {
+        startCountdown(data.festival_date);
+      }
+
+      const grid = document.getElementById('overview-departments-grid');
+      if (depts.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>No departments yet</h3><p>Add your first organizing department to get started.</p><a href="/departments" class="btn btn-primary btn-sm">Add Department</a></div>`;
+      } else {
+        grid.innerHTML = depts.map((dept) => {
+          const previewItems = (dept.activities_preview || []).slice(0, 4).map((name, i) => `
+            <li>
+              <span class="dept-preview-index">${String(i + 1).padStart(2, '0')}</span>
+              <span>${escapeHtml(name)}</span>
+            </li>
+          `).join('');
+          const countLabel = `${dept.activity_count} ${dept.activity_count === 1 ? 'task' : 'tasks'}`;
+          return `
+            <a href="/departments#dept-${dept.department_id}" class="dept-overview-card" data-color="${escapeHtml(dept.color)}">
+              <div class="dept-card-top">
+                <div class="dept-icon-box">${getDepartmentIconSvg(dept.icon, 22)}</div>
+                <div>
+                  <h3 class="dept-card-title">${escapeHtml(dept.department_name)}</h3>
+                  <div class="dept-card-meta">${escapeHtml(countLabel)}</div>
+                </div>
+              </div>
+              <p class="dept-card-desc">${escapeHtml(dept.description || 'Festival organizing department.')}</p>
+              <ul class="dept-preview-list">
+                ${previewItems || '<li style="color:var(--text-muted);">No tasks assigned yet</li>'}
+              </ul>
+            </a>
+          `;
+        }).join('');
+      }
+
+      const maxActs = Math.max(1, ...depts.map((d) => d.activity_count));
+      const barsEl = document.getElementById('prep-overview-bars');
+      barsEl.innerHTML = depts.map((dept) => {
+        const pct = Math.round((dept.activity_count / maxActs) * 100);
+        return `
+          <div class="prep-row" data-color="${escapeHtml(dept.color)}">
+            <span class="prep-name">${escapeHtml(dept.department_name)}</span>
+            <div class="prep-track">
+              <div class="prep-fill" style="width: ${pct}%"></div>
+            </div>
+            <span class="prep-count tabular-nums">${dept.activity_count} ${dept.activity_count === 1 ? 'task' : 'tasks'}</span>
+          </div>
+        `;
+      }).join('');
+
+      await populateQuickTools(depts);
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }
+
+  sampleBtn.addEventListener('click', async () => {
+    sampleBtn.disabled = true;
+    try {
+      const res = await apiFetch('/api/presets/sample', { method: 'POST' });
+      impossibleBanner.hidden = true;
+      showToast(`Sample Festival loaded (${res.summary.total_activities} tasks, VALID schedule).`);
+      await loadDashboard();
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      sampleBtn.disabled = false;
+    }
+  });
+
+  impossibleBtn.addEventListener('click', async () => {
+    impossibleBtn.disabled = true;
+    try {
+      const res = await apiFetch('/api/presets/impossible', { method: 'POST' });
+      const msg = (res.conflict_details && res.conflict_details.message) ||
+        'Departments depend on each other in a cycle, so their tasks cannot stay in uninterrupted blocks.';
+      impossibleDetail.textContent = msg;
+      impossibleBanner.hidden = false;
+      showToast('Impossible dependency cycle loaded! Schedule status is IMPOSSIBLE.', 'error');
+      await loadDashboard();
+    } catch (err) {
+      showToast(err.message, 'error');
+    } finally {
+      impossibleBtn.disabled = false;
+    }
+  });
+
+  document.getElementById('quick-task-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const activity_name = document.getElementById('qt-name').value.trim();
+    const department_id = Number(document.getElementById('qt-dept').value);
+    if (!activity_name) return;
+    try {
+      await apiFetch('/api/activities', {
+        method: 'POST',
+        body: JSON.stringify({ activity_name, department_id, description: '' }),
+      });
+      document.getElementById('qt-name').value = '';
+      showToast(`Added task "${activity_name}".`);
+      await loadDashboard();
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  });
+
+  document.getElementById('quick-dep-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const prereq = Number(document.getElementById('qd-prereq').value);
+    const dep = Number(document.getElementById('qd-dep').value);
+    if (!prereq || !dep) {
+      showToast('Select both prerequisite and dependent tasks.', 'error');
+      return;
+    }
+    if (prereq === dep) {
+      showToast('A task cannot depend on itself.', 'error');
+      return;
+    }
+    try {
+      await apiFetch('/api/dependencies', {
+        method: 'POST',
+        body: JSON.stringify({ prerequisite_activity_id: prereq, dependent_activity_id: dep }),
+      });
+      showToast('Dependency saved. Go to Schedule to test the updated graph.');
+      await loadDashboard();
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  });
+
+  document.getElementById('edit-date-btn').addEventListener('click', () => {
+    const currentDatePart = targetDateIso.slice(0, 16);
+    openModal({
+      title: 'Configure Festival Date & Time',
+      bodyHtml: `
+        <div class="form-group">
+          <label class="form-label" for="festival-date-input">Festival Launch Date &amp; Time</label>
+          <input type="datetime-local" id="festival-date-input" class="form-control" value="${escapeHtml(currentDatePart)}" />
+        </div>
+      `,
+      footerButtons: [
+        { label: 'Cancel', className: 'btn btn-secondary', onClick: ({ close }) => close() },
+        {
+          label: 'Save Date',
+          className: 'btn btn-primary',
+          onClick: async ({ close }) => {
+            const val = document.getElementById('festival-date-input').value;
+            if (!val) {
+              showToast('Please select a valid date and time.', 'error');
+              return;
+            }
+            try {
+              const iso = val.length === 16 ? `${val}:00` : val;
+              await apiFetch('/api/festival-date', {
+                method: 'PUT',
+                body: JSON.stringify({ festival_date: iso }),
+              });
+              startCountdown(iso);
+              showToast('Festival countdown date updated.');
+              close();
+            } catch (err) {
+              showToast(err.message, 'error');
+            }
+          },
+        },
+      ],
+    });
+  });
+
+  loadDashboard();
+});
+</script>
+{% endblock %}

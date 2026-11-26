@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Activities — VIBRANCE 2026{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <div>
+      <p class="page-kicker">Task Directory · Department Ownership</p>
+      <h1 class="page-title">Festival Activities</h1>
+      <p class="page-subtitle">
+        Browse, search, add, edit, or reassign festival preparation activities across all organizing departments.
+      </p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-primary" id="new-activity-btn">+ Add Activity</button>
+    </div>
+  </div>
+
+  <div class="toolbar-row">
+    <div style="display:flex; flex-wrap:wrap; gap:12px; flex:1;">
+      <input type="search" id="act-search-input" class="form-control" style="max-width:300px;" placeholder="Search activities..." aria-label="Search activities" />
+      <select id="act-dept-filter" class="form-control" style="max-width:260px;" aria-label="Filter by department">
+        <option value="all">All Departments</option>
+      </select>
+    </div>
+    <div class="tabular-nums" id="act-count-label" style="color:var(--text-muted); font-size:0.88rem;">0 activities</div>
+  </div>
+
+  <div class="surface-card table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:60px;">#</th>
+          <th>Activity Name</th>
+          <th>Department</th>
+          <th>Description</th>
+          <th style="text-align:right;">Prerequisites</th>
+          <th style="text-align:right;">Dependents</th>
+          <th style="text-align:right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="activities-tbody">
+        <tr><td colspan="7" style="color:var(--text-muted);">Loading activities...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/activities.js') }}"></script>
+{% endblock %}

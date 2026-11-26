@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Activity Dependencies — VIBRANCE 2026{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <div>
+      <p class="page-kicker">Directed Dependency Graph · Constraints</p>
+      <h1 class="page-title">Activity Dependencies</h1>
+      <p class="page-subtitle">
+        If Activity A must be completed before Activity B, select A as the prerequisite and B as the dependent activity.
+      </p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="dep-load-sample-btn">Load Sample Festival</button>
+      <button type="button" class="btn btn-danger btn-sm" id="dep-load-impossible-btn">Load Impossible Example</button>
+      <a href="/schedule" class="btn btn-primary">Generate Festival Schedule</a>
+    </div>
+  </div>
+
+  <!-- Add Dependency Form -->
+  <section class="surface-card" style="margin-bottom:24px;">
+    <h2 style="font-size:1.15rem; margin-bottom:14px;">Create Dependency Relationship</h2>
+    <form id="add-dependency-form" class="form-grid">
+      <div class="form-group">
+        <label class="form-label" for="prereq-select">Prerequisite Activity (Must Finish First)</label>
+        <select id="prereq-select" class="form-control" required>
+          <option value="">Select activity...</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="dependent-select">Dependent Activity (Runs After)</label>
+        <select id="dependent-select" class="form-control" required>
+          <option value="">Select activity...</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="min-height:42px;">Add Dependency</button>
+    </form>
+    <p style="margin-top:12px; font-size:0.84rem; color:var(--text-muted);">
+      Note: You may intentionally add conflicting or cyclic constraints here to test how the scheduling engine detects an IMPOSSIBLE festival plan.
+    </p>
+  </section>
+
+  <!-- Visual Directional Graph -->
+  <section class="surface-card" style="margin-bottom:24px;">
+    <div class="section-head" style="margin-bottom:14px;">
+      <div>
+        <h2 style="font-size:1.25rem;">Visual Directional Dependency Graph</h2>
+        <p class="section-desc">Click any activity node to trace its incoming prerequisites and outgoing dependents.</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="reset-graph-focus-btn">Reset Highlight</button>
+    </div>
+
+    <div class="graph-legend">
+      <span class="legend-item"><span class="legend-line-same"></span> Within-Department Dependency</span>
+      <span class="legend-item"><span class="legend-line-cross"></span> Cross-Department Dependency (forces department block order)</span>
+    </div>
+
+    <div class="graph-canvas-wrap" id="dependency-graph-container">
+      <p style="color:var(--text-muted); padding:24px; text-align:center;">Loading dependency graph...</p>
+    </div>
+  </section>
+
+  <!-- Dependencies List -->
+  <section class="surface-card">
+    <div class="toolbar-row">
+      <div class="segmented-group" role="tablist" aria-label="Filter dependencies">
+        <button type="button" class="seg-btn is-active" data-filter="all">All</button>
+        <button type="button" class="seg-btn" data-filter="cross">Cross-Department</button>
+        <button type="button" class="seg-btn" data-filter="same">Within-Department</button>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <input type="search" id="dep-search-input" class="form-control" style="max-width:260px;" placeholder="Filter edges..." aria-label="Filter dependencies" />
+        <span class="tabular-nums" id="dep-count-label" style="color:var(--text-muted); font-size:0.86rem; white-space:nowrap;">0 edges</span>
+      </div>
+    </div>
+
+    <div class="dep-list" id="dependencies-list">
+      <p style="color:var(--text-muted);">Loading saved dependencies...</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dependencies.js') }}"></script>
+{% endblock %}

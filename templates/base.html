@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}VIBRANCE 2026 — Intelligent Festival Planning & Department Scheduling{% endblock %}</title>
+  <meta name="description" content="Intelligent Festival Planning & Department Scheduling System for VIBRANCE 2026 powered by graph algorithms and topological sorting." />
+  <meta property="og:title" content="VIBRANCE 2026 — Intelligent Festival Planning" />
+  <meta property="og:description" content="Every Department. Every Activity. One Perfectly Orchestrated Festival." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- Clean Top Navigation Bar -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="/" class="brand-lockup">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.8 11.3 2 22l10.7-3.79"/>
+            <path d="M4 3h.01"/><path d="M22 8h.01"/><path d="M15 2h.01"/><path d="M22 20h.01"/>
+            <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/>
+            <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"/>
+            <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"/>
+            <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">VIBRANCE 2026</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="/" class="nav-link {% if active_page == 'overview' %}is-active{% endif %}">Dashboard</a>
+        <a href="/departments" class="nav-link {% if active_page == 'departments' %}is-active{% endif %}">Departments</a>
+        <a href="/activities" class="nav-link {% if active_page == 'activities' %}is-active{% endif %}">Tasks</a>
+        <a href="/dependencies" class="nav-link {% if active_page == 'dependencies' %}is-active{% endif %}">Dependencies</a>
+        <a href="/schedule" class="nav-link {% if active_page == 'schedule' %}is-active{% endif %}">Schedule</a>
+        <a href="/history" class="nav-link {% if active_page == 'history' %}is-active{% endif %}">History</a>
+      </nav>
+
+      <div class="top-bar-actions">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="/" class="mobile-nav-link {% if active_page == 'overview' %}is-active{% endif %}">Dashboard</a>
+      <a href="/departments" class="mobile-nav-link {% if active_page == 'departments' %}is-active{% endif %}">Departments</a>
+      <a href="/activities" class="mobile-nav-link {% if active_page == 'activities' %}is-active{% endif %}">Tasks</a>
+      <a href="/dependencies" class="mobile-nav-link {% if active_page == 'dependencies' %}is-active{% endif %}">Dependencies</a>
+      <a href="/schedule" class="mobile-nav-link {% if active_page == 'schedule' %}is-active{% endif %}">Schedule</a>
+      <a href="/history" class="mobile-nav-link {% if active_page == 'history' %}is-active{% endif %}">History</a>
+    </div>
+  </header>
+
+  <main class="page-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">VIBRANCE 2026 Organizing Committee</span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span>Every Department. Every Activity. One Perfectly Orchestrated Festival.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/dependencies">Task &amp; Dependency Input</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="/schedule">Festival Schedule</a>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <a href="/history">Previous Plans</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared Modal Dialog -->
+  <div id="app-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel" id="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Dialog</h2>
+        <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
